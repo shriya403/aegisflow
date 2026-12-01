@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8090}
+  error:
+    include-message: never
+spring:
+  application:
+    name: aegisflow-control
+  config:
+    import: optional:configtree:/run/aegis/
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/aegisflow}
+    username: ${DATABASE_USER:aegisflow}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  threads.virtual.enabled: true
+management:
+  endpoints.web.exposure.include: health,prometheus
+  endpoint.health.probes.enabled: true
+  tracing.sampling.probability: ${TRACE_SAMPLE:0}
+  otlp.tracing.endpoint: ${OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+logging.structured.format.console: ecs
+aegis:
+  demo: ${DEMO_ENABLED:false}
+  secure-cookie: ${SECURE_COOKIE:true}
+  lease-seconds: ${LEASE_SECONDS:6}
+  policy: ${SCHEDULING_POLICY:CRITICAL_PATH}
+springdoc.swagger-ui.path: /swagger-ui.html
