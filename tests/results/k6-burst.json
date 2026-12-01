@@ -1,0 +1,51 @@
+{
+  "measured_at_utc": "2026-12-01T12:07:25.491Z",
+  "virtual_users": 4,
+  "planned_iterations": 24,
+  "configured_task_duration_ms": 250,
+  "poll_interval_ms": 250,
+  "metrics": {
+    "checks": {
+      "rate": 1,
+      "passes": 48,
+      "fails": 0
+    },
+    "iterations": {
+      "count": 24,
+      "rate": 5.5590510199223795
+    },
+    "http_reqs": {
+      "rate": 22.699458331349717,
+      "count": 98
+    },
+    "http_req_failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 98
+    },
+    "http_req_duration": {
+      "min": 5.688633,
+      "med": 17.9680025,
+      "p(95)": 115.42106854999945,
+      "p(99)": 387.0269282000001,
+      "max": 471.308618,
+      "avg": 36.29998267346939
+    },
+    "workflow_round_trip_ms": {
+      "avg": 641.1666666666666,
+      "min": 552,
+      "med": 583,
+      "p(95)": 984.8499999999998,
+      "p(99)": 1075.46,
+      "max": 1098
+    },
+    "iteration_duration": {
+      "avg": 641.4069560416668,
+      "min": 552.209597,
+      "med": 582.8891875,
+      "p(95)": 984.9862502499998,
+      "p(99)": 1075.3606072100001,
+      "max": 1097.845608
+    }
+  }
+}

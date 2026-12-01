@@ -1,0 +1,232 @@
+{
+  "seed": 1807,
+  "sampled_at_utc": "2026-12-01T12:07:25.836616+00:00",
+  "workers": [
+    {
+      "id": "atlas-01",
+      "slots": 4
+    },
+    {
+      "id": "atlas-02",
+      "slots": 4
+    }
+  ],
+  "host": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "logical_cpus_visible": 3,
+    "cpu_quota_period_us": "200000 100000",
+    "memory_limit_bytes": "8589934592"
+  },
+  "profiles": {
+    "small": {
+      "nodes": 3,
+      "edges": 2,
+      "runs": [
+        {
+          "run": "e86aff32-d423-41a5-b0aa-182beacace9b",
+          "makespan_ms": 771.04,
+          "tasks_per_second": 3.891,
+          "estimated_slot_utilization": 0.0892,
+          "ready_to_first_lease": {
+            "sample_count": 3,
+            "p50_ms": 60.0,
+            "p95_ms": 116.44,
+            "p99_ms": 116.44,
+            "mean_ms": 73.61
+          }
+        },
+        {
+          "run": "86033cdb-ce69-4346-9ccb-4105aa5cf493",
+          "makespan_ms": 811.72,
+          "tasks_per_second": 3.696,
+          "estimated_slot_utilization": 0.0809,
+          "ready_to_first_lease": {
+            "sample_count": 3,
+            "p50_ms": 92.94,
+            "p95_ms": 150.77,
+            "p99_ms": 150.77,
+            "mean_ms": 95.56
+          }
+        },
+        {
+          "run": "421e2dcd-c203-47de-ba74-d8bbc8d01faa",
+          "makespan_ms": 854.23,
+          "tasks_per_second": 3.512,
+          "estimated_slot_utilization": 0.0828,
+          "ready_to_first_lease": {
+            "sample_count": 3,
+            "p50_ms": 71.23,
+            "p95_ms": 199.33,
+            "p99_ms": 199.33,
+            "mean_ms": 96.03
+          }
+        }
+      ],
+      "makespan": {
+        "sample_count": 3,
+        "p50_ms": 811.72,
+        "p95_ms": 854.23,
+        "p99_ms": 854.23,
+        "mean_ms": 812.33
+      }
+    },
+    "deep": {
+      "nodes": 24,
+      "edges": 23,
+      "runs": [
+        {
+          "run": "24d85434-6f1d-492f-a769-ad45f7a5f608",
+          "makespan_ms": 8166.21,
+          "tasks_per_second": 2.939,
+          "estimated_slot_utilization": 0.0829,
+          "ready_to_first_lease": {
+            "sample_count": 24,
+            "p50_ms": 89.42,
+            "p95_ms": 230.13,
+            "p99_ms": 249.64,
+            "mean_ms": 114.5
+          }
+        },
+        {
+          "run": "e34d4a25-6440-40c4-863d-b31daffdb70b",
+          "makespan_ms": 6784.89,
+          "tasks_per_second": 3.537,
+          "estimated_slot_utilization": 0.0894,
+          "ready_to_first_lease": {
+            "sample_count": 24,
+            "p50_ms": 68.98,
+            "p95_ms": 210.04,
+            "p99_ms": 280.77,
+            "mean_ms": 80.53
+          }
+        },
+        {
+          "run": "a8e7031e-c211-4695-9a99-2eab98be6e4a",
+          "makespan_ms": 5996.01,
+          "tasks_per_second": 4.003,
+          "estimated_slot_utilization": 0.091,
+          "ready_to_first_lease": {
+            "sample_count": 24,
+            "p50_ms": 63.42,
+            "p95_ms": 139.11,
+            "p99_ms": 209.0,
+            "mean_ms": 67.91
+          }
+        }
+      ],
+      "makespan": {
+        "sample_count": 3,
+        "p50_ms": 6784.89,
+        "p95_ms": 8166.21,
+        "p99_ms": 8166.21,
+        "mean_ms": 6982.37
+      }
+    },
+    "wide": {
+      "nodes": 24,
+      "edges": 44,
+      "runs": [
+        {
+          "run": "eeec5a3f-a86e-4f9d-a347-5890e14a09a5",
+          "makespan_ms": 1907.29,
+          "tasks_per_second": 12.583,
+          "estimated_slot_utilization": 0.2707,
+          "ready_to_first_lease": {
+            "sample_count": 24,
+            "p50_ms": 524.37,
+            "p95_ms": 1256.44,
+            "p99_ms": 1264.33,
+            "mean_ms": 564.45
+          }
+        },
+        {
+          "run": "eed560f0-dce0-499d-a425-daaa12c39c84",
+          "makespan_ms": 1986.6,
+          "tasks_per_second": 12.081,
+          "estimated_slot_utilization": 0.2573,
+          "ready_to_first_lease": {
+            "sample_count": 24,
+            "p50_ms": 502.3,
+            "p95_ms": 1223.78,
+            "p99_ms": 1232.87,
+            "mean_ms": 547.48
+          }
+        },
+        {
+          "run": "3e729eeb-f42d-4c2d-bc63-1251c69e3542",
+          "makespan_ms": 1691.65,
+          "tasks_per_second": 14.187,
+          "estimated_slot_utilization": 0.3107,
+          "ready_to_first_lease": {
+            "sample_count": 24,
+            "p50_ms": 524.42,
+            "p95_ms": 1034.98,
+            "p99_ms": 1049.95,
+            "mean_ms": 476.83
+          }
+        }
+      ],
+      "makespan": {
+        "sample_count": 3,
+        "p50_ms": 1907.29,
+        "p95_ms": 1986.6,
+        "p99_ms": 1986.6,
+        "mean_ms": 1861.85
+      }
+    },
+    "mixed": {
+      "nodes": 16,
+      "edges": 12,
+      "runs": [
+        {
+          "run": "6173e30f-85c4-4c1f-aac3-37eb778b29ab",
+          "makespan_ms": 968.41,
+          "tasks_per_second": 16.522,
+          "estimated_slot_utilization": 0.3505,
+          "ready_to_first_lease": {
+            "sample_count": 16,
+            "p50_ms": 65.74,
+            "p95_ms": 295.38,
+            "p99_ms": 295.38,
+            "mean_ms": 77.11
+          }
+        },
+        {
+          "run": "c0251119-bd8c-446f-a939-e893eaed3206",
+          "makespan_ms": 1258.47,
+          "tasks_per_second": 12.714,
+          "estimated_slot_utilization": 0.302,
+          "ready_to_first_lease": {
+            "sample_count": 16,
+            "p50_ms": 84.53,
+            "p95_ms": 525.72,
+            "p99_ms": 525.72,
+            "mean_ms": 135.34
+          }
+        },
+        {
+          "run": "eb55a998-4d05-4ddb-a623-b41322c6c61e",
+          "makespan_ms": 1019.89,
+          "tasks_per_second": 15.688,
+          "estimated_slot_utilization": 0.3151,
+          "ready_to_first_lease": {
+            "sample_count": 16,
+            "p50_ms": 79.43,
+            "p95_ms": 197.44,
+            "p99_ms": 197.44,
+            "mean_ms": 94.62
+          }
+        }
+      ],
+      "makespan": {
+        "sample_count": 3,
+        "p50_ms": 1019.89,
+        "p95_ms": 1258.47,
+        "p99_ms": 1258.47,
+        "mean_ms": 1082.26
+      }
+    }
+  }
+}

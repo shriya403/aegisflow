@@ -1,0 +1,9 @@
+{
+  "sampled_at": "2026-12-01T12:04:34.222343+00:00",
+  "samples": 36,
+  "minimum_sample_interval_ms": 250,
+  "max_other_active": 4,
+  "samples_with_lock_waits": 8,
+  "max_waiters": 4,
+  "new_deadlocks": 3
+}

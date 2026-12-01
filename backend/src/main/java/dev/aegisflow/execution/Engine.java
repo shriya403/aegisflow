@@ -27,7 +27,7 @@ public class Engine {
         if(v<1||v>(int)info.get("current_version"))throw new IllegalArgumentException("Unknown version");
         Instant now=Instant.now(),start=cmd.scheduledAt()==null?now:cmd.scheduledAt();int seconds=cmd.deadlineSeconds()==null?3600:cmd.deadlineSeconds();
         if(seconds<1||seconds>604800||start.isAfter(now.plusSeconds(604800)))throw new IllegalArgumentException("Schedule or deadline outside seven-day window");
-        db.one("select id from tenants where id=? for update",me.tenant());
+        db.one("select id from tenants where id=? for no key update",me.tenant());
         if(key!=null){var existing=db.rows("select * from workflow_executions where tenant_id=? and request_key=?",me.tenant(),key);if(!existing.isEmpty()){
             var row=existing.getFirst();if(!w.equals(row.get("workflow_id"))||v!=(int)row.get("version"))throw conflict("Idempotency key belongs to another definition");return row;}}
         if(db.sql.queryForObject("select count(*) from workflow_executions where tenant_id=? and status in ('QUEUED','RUNNING','PAUSED')",Integer.class,me.tenant())>=64)throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,"Workspace execution queue is full");

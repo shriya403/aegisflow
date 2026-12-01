@@ -1,0 +1,27 @@
+{
+  "run": "84dba948-fbaf-4b74-aa22-4f60d04057a7",
+  "coordinator_kill_exit_code": -9,
+  "workers_racing": 2,
+  "initial_successful_claims": 1,
+  "restart_health_ms": 7898.06,
+  "kill_to_second_claim_ms": 8508.51,
+  "attempt_outcomes": [
+    "LEASE_EXPIRED",
+    "SUCCEEDED"
+  ],
+  "rejected_stale_reports": {
+    "renew": 409,
+    "complete": 409,
+    "duplicate_complete": 409
+  },
+  "post_restart_events_replayed": 7,
+  "event_types": [
+    "LEASED",
+    "LEASE_EXPIRED",
+    "QUEUED",
+    "READY",
+    "RETRY_WAIT",
+    "RUNNING",
+    "SUCCEEDED"
+  ]
+}

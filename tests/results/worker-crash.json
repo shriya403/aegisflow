@@ -1,0 +1,18 @@
+{
+  "run": "30024a41-331c-4523-bbd1-397cfd25508a",
+  "terminated_worker": "study-ca585c7d380d-a",
+  "replacement_worker": "study-ca585c7d380d-b",
+  "terminated_exit_code": -9,
+  "recovered_attempt": 2,
+  "process_exit_to_observed_reclaim_ms": 6969.14,
+  "process_exit_to_observed_completion_ms": 11465.97,
+  "event_types": [
+    "LEASED",
+    "LEASE_EXPIRED",
+    "QUEUED",
+    "READY",
+    "RETRY_WAIT",
+    "RUNNING",
+    "SUCCEEDED"
+  ]
+}

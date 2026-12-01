@@ -1,0 +1,250 @@
+{
+  "measured_at_utc": "2026-12-01T12:03:09.058406+00:00",
+  "host": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "logical_cpus_visible": 3,
+    "cpu_quota_period_us": "200000 100000",
+    "memory_limit_bytes": "8589934592"
+  },
+  "clients": 4,
+  "timeout_s": 45,
+  "checks": {
+    "approval_and_pause": {
+      "passed": true,
+      "measurements": {
+        "run": "a2180928-f6b1-4eb0-bb51-e469fb3dfdff",
+        "event_types": [
+          "APPROVED",
+          "LEASED",
+          "PAUSED",
+          "QUEUED",
+          "READY",
+          "RUNNING",
+          "SUCCEEDED"
+        ]
+      },
+      "wall_ms": 895.09
+    },
+    "immutable_versions": {
+      "passed": true,
+      "measurements": {
+        "original": "8eb621cb-775c-4a37-8be3-73f365625c78",
+        "revision": "af85bd15-88dc-42fb-ae7d-2952eb4e55f6",
+        "replay": "9e6e0ba0-e327-4dc8-bdbd-2d3c3e43f27e"
+      },
+      "wall_ms": 680.57
+    },
+    "sse_reconnect": {
+      "passed": true,
+      "measurements": {
+        "run": "85a47318-9a01-4c46-a1bd-bacf635c8207",
+        "backfilled_event_ids": [
+          119
+        ],
+        "resumed_event_ids": [
+          123,
+          124
+        ]
+      },
+      "wall_ms": 2234.51
+    },
+    "idempotency": {
+      "passed": true,
+      "measurements": {
+        "run": "88e7e41e-98d1-4fba-beb4-601e978c324a",
+        "concurrent_submissions": 4,
+        "unique_executions": 1,
+        "submission_latency": {
+          "sample_count": 4,
+          "p50_ms": 50.22,
+          "p95_ms": 60.98,
+          "p99_ms": 60.98,
+          "mean_ms": 53.41
+        }
+      },
+      "wall_ms": 608.45
+    },
+    "parallel": {
+      "passed": true,
+      "measurements": {
+        "run": "b44e31d6-6436-4c00-b266-1ae0c6eb4a5e",
+        "parallel_branches": 4,
+        "polled_peak_running_branches": 4,
+        "ack_to_terminal_ms": 2243.33,
+        "event_types": [
+          "LEASED",
+          "QUEUED",
+          "READY",
+          "RUNNING",
+          "SUCCEEDED"
+        ]
+      },
+      "wall_ms": 2270.96
+    },
+    "retries": {
+      "passed": true,
+      "measurements": {
+        "recovered_run": "a7ffb80a-1bc7-4414-8c9b-3f05ae8e7312",
+        "attempts": 2,
+        "exhausted_run": "c207ce1a-739a-483c-ad17-3ced5d10467a",
+        "recovered_event_types": [
+          "HANDLER_FAILURE",
+          "LEASED",
+          "QUEUED",
+          "READY",
+          "RETRY_WAIT",
+          "RUNNING",
+          "SUCCEEDED"
+        ],
+        "exhausted_event_types": [
+          "DEAD_LETTERED",
+          "FAILED",
+          "HANDLER_FAILURE",
+          "LEASED",
+          "QUEUED",
+          "READY",
+          "RUNNING"
+        ]
+      },
+      "wall_ms": 2548.79
+    },
+    "retry_compensation": {
+      "passed": true,
+      "measurements": {
+        "run": "0bfe8f9c-4719-4c5b-a80b-312b9775d8d4",
+        "event_types": [
+          "DEAD_LETTERED",
+          "FAILED",
+          "HANDLER_FAILURE",
+          "LEASED",
+          "QUEUED",
+          "READY",
+          "RUNNING",
+          "SKIPPED",
+          "SUCCEEDED"
+        ]
+      },
+      "wall_ms": 1014.76
+    },
+    "task_timeout": {
+      "passed": true,
+      "measurements": {
+        "run": "51e57495-884e-4a7a-b666-05fbfa486f0f",
+        "event_types": [
+          "DEAD_LETTERED",
+          "FAILED",
+          "LEASED",
+          "QUEUED",
+          "READY",
+          "RUNNING",
+          "TIMEOUT"
+        ]
+      },
+      "wall_ms": 689.56
+    },
+    "lease_recovery": {
+      "passed": true,
+      "measurements": {
+        "run": "174a2ae5-e9b9-493a-9b7f-4f398411945f",
+        "injection_to_observed_reclaim_ms": 7050.7,
+        "injection_to_observed_completion_ms": 10155.1,
+        "final_attempts": 2,
+        "reclaim_status": "RUNNING",
+        "event_types": [
+          "LEASED",
+          "LEASE_EXPIRED",
+          "QUEUED",
+          "READY",
+          "RETRY_WAIT",
+          "RUNNING",
+          "SUCCEEDED",
+          "WORKER_LOSS_INJECTED"
+        ]
+      },
+      "wall_ms": 10512.03
+    },
+    "cancellation": {
+      "passed": true,
+      "measurements": {
+        "run": "d585ef80-e447-49e5-9947-e239e380bbfd",
+        "cancel_to_observed_terminal_ms": 14.57,
+        "event_types": [
+          "CANCELLED",
+          "LEASED",
+          "QUEUED",
+          "READY",
+          "RUNNING"
+        ]
+      },
+      "wall_ms": 3585.83
+    },
+    "contention": {
+      "passed": true,
+      "measurements": {
+        "runs": [
+          "b9ee2c64-238b-4cb4-ae08-d951f4369583",
+          "8f018c7e-bdb8-44b9-b855-49c8ab290caf",
+          "faf5fad4-1d77-4878-8b40-f74a3702cda2",
+          "2a56c26d-b7a5-452f-969c-3f718615d297"
+        ],
+        "successful_workflows": 4,
+        "wall_ms": 598.52,
+        "observed_workflows_per_s": 6.683,
+        "submission_latency": {
+          "sample_count": 4,
+          "p50_ms": 27.35,
+          "p95_ms": 57.67,
+          "p99_ms": 57.67,
+          "mean_ms": 36.22
+        }
+      },
+      "wall_ms": 607.71
+    },
+    "concurrent_tenants": {
+      "passed": true,
+      "measurements": {
+        "tasks_per_tenant": 2,
+        "wall_ms": 676.88,
+        "tenants": [
+          {
+            "tenant": 1,
+            "creation_to_task_start": {
+              "sample_count": 2,
+              "p50_ms": 34.45,
+              "p95_ms": 72.47,
+              "p99_ms": 72.47,
+              "mean_ms": 53.46
+            },
+            "execution_duration": {
+              "sample_count": 2,
+              "p50_ms": 478.16,
+              "p95_ms": 503.65,
+              "p99_ms": 503.65,
+              "mean_ms": 490.9
+            }
+          },
+          {
+            "tenant": 2,
+            "creation_to_task_start": {
+              "sample_count": 2,
+              "p50_ms": 26.55,
+              "p95_ms": 59.15,
+              "p99_ms": 59.15,
+              "mean_ms": 42.85
+            },
+            "execution_duration": {
+              "sample_count": 2,
+              "p50_ms": 476.38,
+              "p95_ms": 480.36,
+              "p99_ms": 480.36,
+              "mean_ms": 478.37
+            }
+          }
+        ]
+      },
+      "wall_ms": 690.19
+    }
+  }
+}
