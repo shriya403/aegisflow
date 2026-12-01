@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -21,12 +22,22 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: ./mvnw --batch-mode --no-transfer-progress verify
+      - run: docker info --format '{{.ServerVersion}}'
+      - run: ./mvnw --batch-mode --no-transfer-progress clean verify
+      - name: Require integration tests to actually execute
+        run: python3 -c 'import sys; sys.path.insert(0, "scripts"); from verify_release import integration_gate; integration_gate()'
       - run: npm ci && npm run lint && npm test && npm run build
         working-directory: frontend
       - run: docker compose config --quiet && docker compose up -d --build --wait --wait-timeout 240
       - run: python3 tests/security_boundaries.py --url http://127.0.0.1:8090
-      - run: python3 tests/system_study.py --url http://127.0.0.1:8090
+      - run: mkdir -p work/ci && python3 tests/system_study.py --url http://127.0.0.1:8090 --report work/ci/system-study.json
+      - name: Upload non-sensitive experiment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: system-study
+          path: work/ci/system-study.json
+          if-no-files-found: ignore
       - run: npx playwright install --with-deps chromium && npm run e2e
         working-directory: frontend
       - name: Check dependency advisories
