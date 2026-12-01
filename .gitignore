@@ -12,3 +12,6 @@ playwright-report/
 test-results/
 work/
 __pycache__/
+
+*.tsbuildinfo
+benchmarks/local-results/

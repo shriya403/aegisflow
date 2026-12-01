@@ -1,0 +1,117 @@
+name: aegisflow
+x-worker: &worker
+  build:
+    context: .
+    dockerfile: infrastructure/java.Dockerfile
+    target: worker
+  image: aegisflow-worker:local
+  environment: &worker-env
+    CONTROL_URL: http://backend:8090
+    OTLP_ENDPOINT: http://otel:4318/v1/traces
+    WORKER_SLOTS: ${WORKER_SLOTS:-4}
+  volumes:
+    - worker_key:/run/aegis:ro
+  depends_on:
+    backend: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD-SHELL", "test -n \"$$(find /tmp/worker.health -mmin -1 2>/dev/null)\""]
+    interval: 10s
+    timeout: 2s
+    retries: 4
+  restart: unless-stopped
+services:
+  init:
+    image: postgres:16-alpine
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        for spec in /db/spring.datasource.password /worker/worker.secret /monitor/prometheus.token; do
+          if [ ! -s "$$spec" ]; then
+            head -c 48 /dev/urandom | base64 | tr -d '\n' > "$$spec.tmp"
+            chmod 0444 "$$spec.tmp"
+            mv "$$spec.tmp" "$$spec"
+          fi
+        done
+    volumes: [db_key:/db, worker_key:/worker, monitoring_key:/monitor]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aegisflow
+      POSTGRES_DB: aegisflow
+      POSTGRES_PASSWORD_FILE: /run/db/spring.datasource.password
+    volumes: [data:/var/lib/postgresql/data, db_key:/run/db:ro]
+    depends_on:
+      init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "aegisflow", "-d", "aegisflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  backend:
+    image: aegisflow-backend:local
+    build: {context: ., dockerfile: infrastructure/java.Dockerfile, target: backend}
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/aegisflow
+      SPRING_CONFIG_IMPORT: configtree:/run/db/,configtree:/run/worker/,configtree:/run/monitor/
+      DEMO_ENABLED: ${DEMO_ENABLED:-true}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SCHEDULING_POLICY: ${SCHEDULING_POLICY:-CRITICAL_PATH}
+      TRACE_SAMPLE: ${TRACE_SAMPLE:-0}
+      OTLP_ENDPOINT: http://otel:4318/v1/traces
+    volumes: [db_key:/run/db:ro, worker_key:/run/worker:ro, monitoring_key:/run/monitor:ro]
+    ports: ["127.0.0.1:${API_PORT:-8090}:8090"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1:8090/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  worker-a:
+    <<: *worker
+    environment:
+      <<: *worker-env
+      WORKER_ID: atlas-01
+  worker-b:
+    <<: *worker
+    environment:
+      <<: *worker-env
+      WORKER_ID: atlas-02
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:${UI_PORT:-3000}:80"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [observability]
+    volumes: [./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro, monitoring_key:/run/monitor:ro]
+    ports: ["127.0.0.1:9090:9090"]
+    depends_on:
+      backend: {condition: service_healthy}
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: [observability]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+    volumes: [./observability/grafana:/etc/grafana/provisioning:ro, ./observability/dashboards:/var/lib/grafana/dashboards:ro]
+    ports: ["127.0.0.1:3001:3000"]
+  otel:
+    image: otel/opentelemetry-collector:0.130.1
+    profiles: [observability]
+    command: ["--config=/etc/otel/config.yml"]
+    volumes: [./observability/otel.yml:/etc/otel/config.yml:ro]
+volumes:
+  data:
+  db_key:
+  worker_key:
+  monitoring_key:

@@ -4,23 +4,32 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
-import dev.aegisflow.persistence.Db;
+import dev.aegisflow.persistence.*;
 import dev.aegisflow.security.Identity;
 
 @Service
 public class Definitions {
-    final Db db;
-    public Definitions(Db db){this.db=db;}
+    final Db db;final VersionRepository versions;
+    public Definitions(Db db,VersionRepository versions){this.db=db;this.versions=versions;}
     public List<Map<String,Object>> list(UUID t){return db.rows("select id,name,current_version as version,created_at from workflows where tenant_id=? order by created_at,id limit 300",t);}
-    public Graph.Definition definition(UUID w,int v){return db.decode(db.sql.queryForObject("select definition::text from workflow_versions where workflow_id=? and version=?",String.class,w,v),Graph.Definition.class);}
+    private WorkflowVersion stored(UUID w,int version){
+        return versions.findById(new WorkflowVersion.Key(w,version)).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Workflow version unavailable"));
+    }
+    public Graph.Definition definition(UUID w,int v){return stored(w,v).definition();}
     public Map<String,Object> view(UUID t,UUID w,Integer wanted){
         var row=db.one("select id,name,current_version as version from workflows where tenant_id=? and id=?",t,w);
         int v=wanted==null?(int)row.get("version"):wanted;
-        var version=db.one("select definition,created_at from workflow_versions where workflow_id=? and version=?",w,v);
-        row.putAll(version);row.put("version",v);row.put("analysis",Graph.analyze(definition(w,v)));return row;
+        var snapshot=stored(w,v);row.put("definition",snapshot.definition());row.put("name",snapshot.definition().name());
+        row.put("created_at",snapshot.createdAt());row.put("version",v);row.put("analysis",Graph.analyze(snapshot.definition()));return row;
     }
     @Transactional public Map<String,Object> save(Identity me,UUID id,Integer base,Graph.Definition d){
-        me.allow("WORKFLOW_DESIGNER");Graph.analyze(d);int version=1;
+        me.allow("WORKFLOW_DESIGNER");return persist(me,id,base,d);
+    }
+    @Transactional public Map<String,Object> saveLabTemplate(Identity me,Graph.Definition d){
+        me.allow("OPERATOR");if(!me.demo())throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Demo workspace required");return persist(me,null,null,d);
+    }
+    private Map<String,Object> persist(Identity me,UUID id,Integer base,Graph.Definition d){
+        Graph.analyze(d);int version=1;
         if(id==null){id=UUID.randomUUID();db.sql.update("insert into workflows(id,tenant_id,name,current_version) values(?,?,?,1)",id,me.tenant(),d.name());}
         else{var row=db.one("select current_version from workflows where tenant_id=? and id=? for update",me.tenant(),id);int current=(int)row.get("current_version");
             if(base==null||base!=current)throw new ResponseStatusException(HttpStatus.CONFLICT,"Refresh the workflow before saving a new version");

@@ -1,0 +1,96 @@
+{
+  "uid": "aegis-control",
+  "title": "AegisFlow · Control plane",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Ready tasks",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aegis"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "aegis_tasks_ready",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Healthy workers",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aegis"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "aegis_workers_online",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Retry events",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aegis"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "aegis_events_retry",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Lease expirations",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aegis"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "aegis_events_expired",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

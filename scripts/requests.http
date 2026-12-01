@@ -1,0 +1,39 @@
+@base = http://localhost:8090
+### Health
+GET {{base}}/actuator/health
+
+### Start an isolated workspace. Keep the session cookie for the following calls.
+POST {{base}}/api/v1/auth/demo
+Content-Type: application/json
+
+{}
+
+### Definitions
+GET {{base}}/api/v1/workflows
+
+### Create a definition
+POST {{base}}/api/v1/workflows
+Content-Type: application/json
+
+{"name":"Sort batch","nodes":[{"id":"receive","type":"START"},{"id":"sort","type":"TRANSFORM"},{"id":"publish","type":"END"}],"edges":[{"from":"receive","to":"sort"},{"from":"sort","to":"publish"}]}
+
+### Substitute the returned identifier
+@workflowId = replace-with-workflow-uuid
+POST {{base}}/api/v1/workflows/{{workflowId}}/run
+Content-Type: application/json
+Idempotency-Key: example-batch-01
+
+{"input":[9,2,9,5],"deadlineSeconds":60}
+
+### Observe a run
+@runId = replace-with-execution-uuid
+GET {{base}}/api/v1/executions/{{runId}}
+
+### Compare five simulated scheduling policies
+POST {{base}}/api/v1/scheduler/compare
+Content-Type: application/json
+
+{"seed":42,"profile":"WIDE","tasks":48,"workers":3,"slotsPerWorker":3,"cpuPerWorker":6,"memoryPerWorkerMb":2048,"durationScale":1,"priorityRange":10}
+
+### Measured history for the current tenant
+GET {{base}}/api/v1/insights
