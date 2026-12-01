@@ -78,6 +78,16 @@ These are recorded development experiments, not independently reproduced release
 
 ## Verification
 
+For a complete isolated release check, use the new cross-platform runner from the repository root (Docker, JDK 21, Node.js and Python must be installed):
+
+```sh
+python scripts/verify_release.py
+# Also verify Prometheus and Grafana; ports 9090 and 3001 must be free.
+python scripts/verify_release.py --observability
+```
+
+The runner uses a unique disposable Compose project, UI port 3300 and API port 8390 by default. It fails if the Spring integration tests were skipped and writes a stage-by-stage report under `work/`. Use `--keep-stack` to inspect a failed run. The observability option checks live Prometheus queries and Grafana provisioning; end-to-end trace correlation still needs separate verification. The runner itself awaits a full execution on a Docker-capable machine.
+
 For source-level verification install JDK 21, Node.js 22, npm, Python 3 and Docker. Run from the repository root:
 
 ```sh
