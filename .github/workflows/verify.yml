@@ -33,7 +33,7 @@ jobs:
       - run: mkdir -p work/ci && python3 tests/system_study.py --url http://127.0.0.1:8090 --report work/ci/system-study.json
       - name: Upload non-sensitive experiment report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: system-study
           path: work/ci/system-study.json
